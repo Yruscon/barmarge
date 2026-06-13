@@ -241,7 +241,7 @@
     </svg>
     <div>
       <h1>Bar<b>Marge</b></h1>
-      <p data-i="subtitle">Reken per cocktail uit wat hij kost, wat je marge is, en welke verkoopprijs je doel-pour-cost haalt.</p>
+      <p data-i="subtitle">Reken per drankje uit wat het kost, wat je marge is, en welke verkoopprijs je doel-pour-cost haalt.</p>
     </div>
   </header>
 
@@ -264,7 +264,7 @@
         <button class="help-btn" id="helpBtn" onclick="openHelp()" aria-label="Help" title="Help">?</button>
       </div>
 
-      <input class="recipe-name" id="rname" value="Margarita" aria-label="Naam cocktail">
+      <input class="recipe-name" id="rname" value="Margarita" aria-label="Naam drankje">
 
       <div class="ing-head">
         <span data-i="h_ing">Ingrediënt</span>
@@ -363,7 +363,7 @@
     <button class="help-close" onclick="closeHelp()" aria-label="Sluiten">&times;</button>
     <h2 id="helpTitle" data-i="help_title">Hoe werkt het?</h2>
     <ol class="help-steps">
-      <li data-i="help_1">Geef je cocktail een naam en vul per ingrediënt de flesinhoud, flesprijs en schenkhoeveelheid in. De kosten per ingrediënt rekent de tool zelf uit.</li>
+      <li data-i="help_1">Geef je drankje een naam en vul per ingrediënt de flesinhoud, flesprijs en schenkhoeveelheid in. De kosten per ingrediënt rekent de tool zelf uit.</li>
       <li data-i="help_2">Voeg bij ‘Garnering / overig’ eventuele vaste kosten per drankje toe (schijfje citroen, rietje, ijs).</li>
       <li data-i="help_3">Vul je verkoopprijs in. Je ziet meteen de pour cost %, de kostprijs en de winst per drankje.</li>
       <li data-i="help_4">Met de schuif ‘Doel-pour-cost’ stel je je streefpercentage in; de tool geeft dan een geadviseerde verkoopprijs.</li>
@@ -380,7 +380,7 @@
   var STR = {
     nl:{
       tag:"Bar tool",
-      subtitle:"Reken per cocktail uit wat hij kost, wat je marge is, en welke verkoopprijs je doel-pour-cost haalt.",
+      subtitle:"Reken per drankje uit wat het kost, wat je marge is, en welke verkoopprijs je doel-pour-cost haalt.",
       cur:"Munt", h_ing:"Ingrediënt", h_bottle:"Fles", h_price:"Flesprijs", h_pour:"Schenk", h_cost:"Kosten",
       add:"+ Ingrediënt toevoegen", garnish:"Garnering / overig", garnish_h:"vaste kosten per drankje",
       save:"Bewaar drankje", new:"Nieuw",
@@ -401,7 +401,7 @@
       print_ing:"Ingrediënt", print_pour:"Schenk", print_cost:"Kosten", print_garnish:"Garnering / overig",
       bad_file:"Dit bestand kon niet worden gelezen.",
       help_title:"Hoe werkt het?",
-      help_1:"Geef je cocktail een naam en vul per ingrediënt de flesinhoud, flesprijs en schenkhoeveelheid in. De kosten per ingrediënt rekent de tool zelf uit.",
+      help_1:"Geef je drankje een naam en vul per ingrediënt de flesinhoud, flesprijs en schenkhoeveelheid in. De kosten per ingrediënt rekent de tool zelf uit.",
       help_2:"Voeg bij ‘Garnering / overig’ eventuele vaste kosten per drankje toe (schijfje citroen, rietje, ijs).",
       help_3:"Vul je verkoopprijs in. Je ziet meteen de pour cost %, de kostprijs en de winst per drankje.",
       help_4:"Met de schuif ‘Doel-pour-cost’ stel je je streefpercentage in; de tool geeft dan een geadviseerde verkoopprijs.",
@@ -410,7 +410,7 @@
     },
     en:{
       tag:"Bar tool",
-      subtitle:"Work out what each cocktail costs, your margin, and the price that hits your target pour cost.",
+      subtitle:"Work out what each drink costs, your margin, and the price that hits your target pour cost.",
       cur:"Currency", h_ing:"Ingredient", h_bottle:"Bottle", h_price:"Bottle price", h_pour:"Pour", h_cost:"Cost",
       add:"+ Add ingredient", garnish:"Garnish / other", garnish_h:"fixed cost per drink",
       save:"Save drink", new:"New",
@@ -431,7 +431,7 @@
       print_ing:"Ingredient", print_pour:"Pour", print_cost:"Cost", print_garnish:"Garnish / other",
       bad_file:"This file could not be read.",
       help_title:"How does it work?",
-      help_1:"Name your cocktail and, for each ingredient, enter the bottle size, bottle price and pour amount. The tool works out the cost per ingredient for you.",
+      help_1:"Name your drink and, for each ingredient, enter the bottle size, bottle price and pour amount. The tool works out the cost per ingredient for you.",
       help_2:"Under ‘Garnish / other’, add any fixed cost per drink (lemon slice, straw, ice).",
       help_3:"Enter your selling price. You instantly see the pour cost %, the cost and the profit per drink.",
       help_4:"Use the ‘Target pour cost’ slider to set your goal percentage; the tool then gives a suggested selling price.",
@@ -440,7 +440,7 @@
     },
     es:{
       tag:"Herramienta de bar",
-      subtitle:"Calcula lo que cuesta cada cóctel, tu margen y el precio que alcanza tu pour cost objetivo.",
+      subtitle:"Calcula lo que cuesta cada bebida, tu margen y el precio que alcanza tu pour cost objetivo.",
       cur:"Moneda", h_ing:"Ingrediente", h_bottle:"Botella", h_price:"Precio botella", h_pour:"Vertido", h_cost:"Coste",
       add:"+ Añadir ingrediente", garnish:"Decoración / otros", garnish_h:"coste fijo por copa",
       save:"Guardar bebida", new:"Nuevo",
@@ -461,7 +461,7 @@
       print_ing:"Ingrediente", print_pour:"Vertido", print_cost:"Coste", print_garnish:"Decoración / otros",
       bad_file:"No se pudo leer este archivo.",
       help_title:"¿Cómo funciona?",
-      help_1:"Pon nombre a tu cóctel y, por cada ingrediente, introduce el tamaño de la botella, su precio y la cantidad de vertido. La herramienta calcula el coste por ingrediente.",
+      help_1:"Pon nombre a tu bebida y, por cada ingrediente, introduce el tamaño de la botella, su precio y la cantidad de vertido. La herramienta calcula el coste por ingrediente.",
       help_2:"En ‘Decoración / otros’, añade cualquier coste fijo por copa (rodaja de limón, pajita, hielo).",
       help_3:"Introduce tu precio de venta. Verás al instante el pour cost %, el coste y el beneficio por copa.",
       help_4:"Con el control ‘Pour cost objetivo’ fijas tu porcentaje objetivo; la herramienta sugiere un precio de venta.",
