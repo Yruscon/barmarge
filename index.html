@@ -775,5 +775,14 @@
   render();
   renderMenu();
 </script>
+<script>
+  /* Offline-ondersteuning: registreert de service worker (sw.js).
+     Eén keer online openen → daarna werkt de app ook zonder internet. */
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+</script>
 </body>
 </html>
