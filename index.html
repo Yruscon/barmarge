@@ -195,16 +195,28 @@
 
   /* ---- print / PDF ---- */
   @media print{
-    body{background:#fff;color:#000;padding:0}
+    body{background:#fff;color:#1C1611;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .wrap>*{display:none!important}
-    #printArea{display:block!important;font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#000;padding:6px}
-    #printArea h1{font-family:"Fraunces",Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;font-size:26px;margin:0 0 2px}
-    #printArea .pmeta{color:#555;font-size:12px;margin-bottom:14px}
-    #printArea table{width:100%;border-collapse:collapse;margin-bottom:14px}
-    #printArea th,#printArea td{text-align:left;padding:7px 4px;border-bottom:1px solid #ddd;font-size:13px}
-    #printArea th:nth-child(n+2),#printArea td:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
-    #printArea .tot{display:flex;justify-content:space-between;font-size:15px;padding:5px 4px}
-    #printArea .tot.big{font-weight:700;font-size:18px;border-top:2px solid #000;margin-top:4px;padding-top:8px}
+    #printArea{display:block!important;max-width:640px;margin:0 auto;padding:20px 16px;
+      font-family:Georgia,"Times New Roman",serif;color:#1C1611}
+    #printArea header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+      border-bottom:2px solid #C8972B;padding-bottom:12px}
+    #printArea .title{font-size:24px;font-weight:700}
+    #printArea .hmeta{display:flex;align-items:baseline;gap:12px}
+    #printArea .staff{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9E760E;font-family:Arial,sans-serif}
+    #printArea .date{font-size:12px;color:#7A7064;font-family:Arial,sans-serif}
+    #printArea .sub{font-size:12px;color:#7A7064;font-family:Arial,sans-serif;margin:14px 0 26px;letter-spacing:.04em}
+    #printArea .drink{margin:0 0 26px;break-inside:avoid;-webkit-column-break-inside:avoid}
+    #printArea .dh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+      border-bottom:1px solid rgba(28,22,17,.18);padding-bottom:5px}
+    #printArea .dn{font-size:21px;font-weight:700}
+    #printArea .dp{font-size:13px;color:#7A7064;white-space:nowrap;font-variant-numeric:tabular-nums;font-family:Arial,sans-serif}
+    #printArea .ings{list-style:none;margin:9px 0 0;padding:0}
+    #printArea .ings li{display:flex;justify-content:space-between;gap:14px;padding:4px 0;font-size:15px}
+    #printArea .ms{color:#7A7064;white-space:nowrap;font-variant-numeric:tabular-nums;font-family:Arial,sans-serif}
+    #printArea .noing{color:#9a9085;font-style:italic}
+    #printArea .empty{text-align:center;color:#7A7064;padding:44px 0;font-style:italic}
+    #printArea footer{margin-top:30px;font-size:11px;color:#9a9085;text-align:center;font-family:Arial,sans-serif;letter-spacing:.04em}
   }
   /* === Hulptab === */
   .help-btn{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--brass);font:inherit;font-weight:700;font-size:15px;line-height:1;cursor:pointer;flex:0 0 auto}
@@ -648,9 +660,9 @@
   }
 
   /* ---------------- export ---------------- */
-  function menuDocHTML(){
-    var title=T('menu_title');
+  function menuBodyHTML(){
     var loc=lang==='nl'?'nl-NL':(lang==='es'?'es-ES':'en-US');
+    var title=T('menu_title');
     var rows=menu.map(function(m){
       var c=m.currency||'$';
       var u=m.unit||'ml';
@@ -666,6 +678,13 @@
     }).join('');
     if(!menu.length) rows='<div class="empty">'+T('empty')+'</div>';
     var date=new Date().toLocaleDateString(loc);
+    return '<header><span class="title">'+title+'</span><span class="hmeta"><span class="staff">staff</span><span class="date">'+date+'</span></span></header>'
+      +'<p class="sub">'+T('staff_sub')+'</p>'
+      +rows
+      +'<footer>BarMarge</footer>';
+  }
+  function menuDocHTML(){
+    var title=T('menu_title');
     var dataJson=JSON.stringify(menu).replace(/</g,'\\u003c');
     return '<!DOCTYPE html><html lang="'+lang+'"><head><meta charset="utf-8">'
       +'<meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -692,10 +711,8 @@
       +'.empty{text-align:center;color:#7A7064;padding:44px 0;font-style:italic}'
       +'footer{margin-top:30px;font-size:11px;color:#9a9085;text-align:center;font-family:Arial,sans-serif;letter-spacing:.04em}'
       +'</style></head><body><div class="sheet">'
-      +'<header><span class="title">'+title+'</span><span class="hmeta"><span class="staff">staff</span><span class="date">'+date+'</span></span></header>'
-      +'<p class="sub">'+T('staff_sub')+'</p>'
-      +rows
-      +'<footer>BarMarge</footer></div>'
+      + menuBodyHTML()
+      +'</div>'
       +'<script type="application/json" id="bm-data">'+dataJson+'<\/script>'
       +'</body></html>';
   }
@@ -738,20 +755,13 @@
 
   /* ---------------- print / PDF ---------------- */
   function printReport(){
-    var ifr=document.createElement('iframe');
-    ifr.setAttribute('aria-hidden','true');
-    ifr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
-    document.body.appendChild(ifr);
-    var done=false;
-    function go(){
-      if(done) return; done=true;
-      try{ ifr.contentWindow.focus(); ifr.contentWindow.print(); }catch(e){}
-      setTimeout(function(){ if(ifr.parentNode) ifr.parentNode.removeChild(ifr); },1500);
-    }
-    ifr.onload=function(){ setTimeout(go,200); };
-    var doc=ifr.contentWindow.document;
-    doc.open(); doc.write(menuDocHTML()); doc.close();
-    setTimeout(go,700);
+    var pa=document.getElementById('printArea');
+    if(!pa) return;
+    pa.innerHTML=menuBodyHTML();
+    function cleanup(){ pa.innerHTML=''; window.removeEventListener('afterprint',cleanup); }
+    window.addEventListener('afterprint',cleanup);
+    // Direct, synchronous call inside the tap so the browser doesn't block it
+    window.print();
   }
 
   /* ---------------- hulptab ---------------- */
